@@ -13,6 +13,7 @@ html, body { margin: 0; background: #fff; overflow: hidden; }
 /* compass in the trailer reuses the start-page classes (home.css) */
 .tr .hc { position: absolute; max-width: none; margin: 0; }
 .tr .hc-point .flogo-lg { --w: 128px; --h: 76px; padding: 10px 13px; border-radius: 20px; }
+.tr.is-portrait .hc-point .flogo-lg { --w: 156px; --h: 94px; padding: 12px 16px; border-radius: 24px; }
 .tr .hc-readout { position: absolute; margin: 0; max-width: none; }
 
 /* cards & ui */

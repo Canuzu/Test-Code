@@ -16,9 +16,11 @@ import Trailer, { DURATION } from './Trailer.jsx';
 const root = createRoot(document.getElementById('root'));
 const params = new URLSearchParams(location.search);
 let t = Number(params.get('t') || 0);
+// ?portrait=1 → 1080×1920 (Instagram Reels / TikTok)
+const portrait = params.get('portrait') === '1';
 
 function draw() {
-  flushSync(() => root.render(<Trailer t={t} />));
+  flushSync(() => root.render(<Trailer t={t} portrait={portrait} />));
   document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; });
 }
 
