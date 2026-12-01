@@ -1,6 +1,7 @@
 // Renders the CardCompass trailer to MP4 (1920×1080, H.264 + AAC).
 //   1. start the dev server:   npx vite --port 4310
-//   2. node scripts/render-trailer.cjs <out.mp4> [fps=60] [workers=4]
+//   2. node scripts/render-trailer.cjs <out.mp4> [fps=60] [workers=4] [portrait]
+//      ("portrait" renders the 1080×1920 version for Reels / TikTok)
 // Each worker renders a contiguous chunk of frames into its own segment;
 // the segments are joined and the generated soundtrack is added at the end.
 const { chromium } = require('playwright');
@@ -8,14 +9,16 @@ const { spawn, execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const URL = process.env.TRAILER_URL || 'http://localhost:4310/trailer.html';
+const PORTRAIT = process.argv[5] === 'portrait';
+const URL = (process.env.TRAILER_URL || 'http://localhost:4310/trailer.html') + (PORTRAIT ? '?portrait=1' : '');
+const VIEW = PORTRAIT ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 };
 const out = path.resolve(process.argv[2] || 'cardcompass-trailer.mp4');
 const FPS = Number(process.argv[3] || 60);
 const WORKERS = Number(process.argv[4] || 4);
 const tmp = fs.mkdtempSync(path.join(path.dirname(out), '.trailer-'));
 
 async function renderChunk(browser, idx, from, to) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: VIEW });
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.evaluate(() => window.__ready);
   const file = path.join(tmp, `seg${idx}.mp4`);
