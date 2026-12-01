@@ -182,9 +182,9 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.12; color: var(--ink); }
 .checkbox input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--violet); flex-shrink: 0; }
 
 /* sections */
-.section { padding-top: 88px; padding-bottom: 88px; }
+.section { padding-top: 72px; padding-bottom: 72px; }
 .section-sm { padding-top: 56px; padding-bottom: 56px; }
-@media (max-width: 640px) { .section { padding-top: 60px; padding-bottom: 60px; } .section-sm { padding-top: 40px; padding-bottom: 40px; } }
+@media (max-width: 640px) { .section { padding-top: 48px; padding-bottom: 48px; } .section-sm { padding-top: 40px; padding-bottom: 40px; } }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--violet); font-size: 14.5px; }
 .link-arrow svg { transition: transform .2s var(--ease); }

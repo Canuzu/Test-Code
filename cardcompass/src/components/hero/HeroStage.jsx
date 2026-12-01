@@ -100,6 +100,8 @@ function Dial({ c }) {
     <div className="hc hero-center-dial" ref={ref} style={cur ? { '--c1': cur.c1, '--c2': cur.c2 } : undefined}>
       <div className="hc-box">
         <div className="hero-stage">
+          <span className="hc-bezel" />
+          <span className="hc-face" />
           <div className="hero-glow" />
           <Rings />
           {n > 0 && (
@@ -118,6 +120,7 @@ function Dial({ c }) {
             </div>
           )}
           <div className="hero-core"><span className="hero-core-ring" /><img src={LOGO} alt="" width="120" height="120" /></div>
+          <span className="hc-glass" />
         </div>
         <div className="hc-points">
           {items.map((it, i) => (
@@ -128,6 +131,7 @@ function Dial({ c }) {
           ))}
         </div>
       </div>
+      <span className="hc-floor" aria-hidden="true" />
     </div>
   );
 }
@@ -163,10 +167,9 @@ export default function HeroStage({ franchises, freeFrom }) {
   const k = c.cur ? keyOf(c.cur) : '';
   return (
     <section className="hero">
+      <div className="hero-bg" aria-hidden="true"><span className="hero-bg-glow" /><span className="hero-bg-rings" /></div>
       <div className="container">
         <div className="hero-panel hero-center">
-          <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
-          <div className="hero-grain" aria-hidden="true" />
           <div className="hero-center-head">
             <h1 className="hero-h1">Deine nächste <span className="hero-hl">Karte</span> wartet schon auf dich.</h1>
             <p className="hero-lead">Booster, Displays und Zubehör – neue Sets zum regulären Preis, ohne Scalper-Aufschlag.</p>
