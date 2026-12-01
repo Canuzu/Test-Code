@@ -183,13 +183,12 @@ function FinalCta() {
     <section className="section-sm">
       <div className="container">
         <Reveal className="final-cta">
-          <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
           <div className="final-inner">
             <h2 className="h2">Fragen zu einem Produkt?</h2>
             <p>Schreib uns – wir melden uns so schnell wie möglich.</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to={R.contact} className="btn btn-white btn-lg">Kontakt aufnehmen <ArrowRight size={18} /></Link>
-              <Link to={R.shop} className="btn btn-glass btn-lg">Zum Shop</Link>
+              <Link to={R.contact} className="btn btn-primary btn-lg">Kontakt aufnehmen <ArrowRight size={18} /></Link>
+              <Link to={R.shop} className="btn btn-outline btn-lg">Zum Shop</Link>
             </div>
           </div>
         </Reveal>
